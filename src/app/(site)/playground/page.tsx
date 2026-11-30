@@ -1,3 +1,4 @@
+import { TypeLab } from "@/components/site/type-lab";
 import type { Metadata } from "next";
 import { StudioLab } from "@/components/site/studio-lab";
 import { getPortfolio } from "@/lib/content";
@@ -21,6 +22,7 @@ export default async function PlaygroundPage() {
           <a href="/werk/tennisapp/" className="border-t border-bone/30 py-8"><h3 className="text-3xl">Tennisapp</h3><p className="mt-4 text-bone-dim">Een digitaal productexperiment rondom tennis.</p></a>
         </div>
       </section>
+      <TypeLab />
       {work && <StudioLab src={work.image_url} alt={work.alt ?? work.title ?? "Portfoliofoto"} />}
     </>
   );

@@ -10,11 +10,12 @@ const nav = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/diensten", label: "Diensten" },
   { href: "/playground", label: "Playground" },
+  { href: "/journal", label: "Journal" },
   { href: "/over-mij", label: "Over mij" },
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader({ availability }: { availability?: string }) {
+export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -38,14 +39,6 @@ export function SiteHeader({ availability }: { availability?: string }) {
       <div className="container-x grid h-18 grid-cols-[1fr_auto] items-center md:h-20 lg:grid-cols-12">
         <div className="flex items-center gap-8 lg:col-span-3">
           <Logo />
-          {availability && (
-            <span className="hidden items-center gap-2 text-xs text-mist xl:flex">
-              <span className="relative flex size-1.5">
-                <span className="relative inline-flex size-1.5 rounded-full bg-moss" />
-              </span>
-              {availability}
-            </span>
-          )}
         </div>
         <nav className="hidden items-center gap-4 lg:col-span-9 lg:flex lg:justify-end" aria-label="Hoofdmenu">
           {nav.map((item) => {
@@ -72,12 +65,6 @@ export function SiteHeader({ availability }: { availability?: string }) {
           })}
           <Link href="/login" className="text-sm text-mist transition-colors hover:text-bone">
             Inloggen
-          </Link>
-          <Link
-            href="/contact?type=boeken"
-            className="group/btn flex h-10 items-center gap-2.5 border border-bone/30 px-4 text-sm text-bone transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-ink-950"
-          >
-            Vertel me je idee
           </Link>
         </nav>
         <button
@@ -115,13 +102,6 @@ export function SiteHeader({ availability }: { availability?: string }) {
             </Link>
           ))}
         </nav>
-        <Link
-          href="/contact?type=boeken"
-          onClick={() => setOpen(false)}
-          className="mt-auto flex h-14 items-center justify-between bg-bone px-5 font-medium text-ink-950"
-        >
-          Vertel me je idee
-        </Link>
       </div>
     </header>
   );

@@ -1,3 +1,4 @@
+import { StudioTransition } from "@/components/site/studio-transition";
 import { Space_Grotesk } from "next/font/google";
 import "./studio.css";
 import { SiteFooter } from "@/components/site/footer";
@@ -10,7 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <div className={`studio-shell ${studioFont.variable}`}>
       <SiteHeader />
-      <main id="main">{children}</main>
+      <StudioTransition>{children}</StudioTransition>
       <SiteFooter />
       <ConsentAnalytics />
     </div>

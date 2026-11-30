@@ -38,7 +38,7 @@ export default async function HomePage() {
       <section className="container-x py-24 md:py-36">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4"><div><p className="sr-only">Portfolio</p><h2 className="text-5xl md:text-7xl">Mijn werk</h2></div><Link href="/portfolio" className="shrink-0 text-sm text-bone underline underline-offset-8">Bekijk portfolio</Link></div>
         <div className="grid gap-x-8 gap-y-14 md:grid-cols-12">
-          {work.map((item,i)=><Link key={item.id} href="/portfolio" className={`group block ${i%3===0?"md:col-span-8":i%3===1?"md:col-span-4 md:mt-28":"md:col-span-7 md:col-start-4"}`}>
+          {work.map((item,i)=><Link key={item.id} href={`/portfolio/${encodeURIComponent(item.id)}`} className={`group block ${i%3===0?"md:col-span-8":i%3===1?"md:col-span-4 md:mt-28":"md:col-span-7 md:col-start-4"}`}>
             <div className={`relative overflow-hidden bg-ink-850 ${i%3===1?"aspect-[4/5]":"aspect-[3/2]"}`}><Image src={item.image_url} alt={item.alt ?? item.title ?? ""} fill sizes="(min-width:768px) 65vw,100vw" className="object-cover transition-transform duration-700 group-hover:scale-105"/></div>
             <div className="mt-4 flex justify-between gap-4 border-b border-bone/20 pb-4"><div><p className="label">{portfolioCategoryLabel[item.category]}</p><h3 className="mt-2 text-2xl">{item.title ?? item.alt ?? "Project"}</h3></div></div>
           </Link>)}
