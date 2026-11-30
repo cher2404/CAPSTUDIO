@@ -8,7 +8,7 @@ export const revalidate = 300;
 
 export default async function HomePage() {
   const [hero, portfolio, t] = await Promise.all([getHero(), getPortfolio(), getTexts()]);
-  const work = portfolio.filter(p => p.image_url && !p.id.startsWith("demo-")).slice(0, 6);
+  const work = portfolio.filter(p => p.image_url && p.image_url !== hero.src && !p.id.startsWith("demo-")).slice(0, 6);
   const disciplines = [{title:"Digital Design",text:"Webdesign, UI/UX en interactieve prototypes."},{title:"Development",text:"Websites op maat, apps en interactieve digitale ervaringen."},{title:"Photography & Film",text:"Fotografie en film voor bedrijven, producten, sport en lifestyle."},{title:"Creative Technology",text:"Experimenten met creative coding, motion design en interactieve 3D."}];
   const jsonLd = {
     "@context": "https://schema.org",
