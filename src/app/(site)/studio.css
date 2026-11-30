@@ -17,3 +17,15 @@
 .studio-shell .studio-paper em { color: #b83b20; }
 .studio-shell .studio-personal h1 { font-size: clamp(3rem, 8vw, 7rem); }
 .studio-shell .studio-paper .label { color: #625e56; }
+
+/* Public studio only: deliberate type rhythm, visible focus, restrained motion. */
+.studio-shell { --studio-paper: #f0eadf; --studio-ink: #191916; --studio-accent: #b83b20; }
+.studio-shell h1,.studio-shell h2 { text-wrap: balance; }
+.studio-shell p { text-wrap: pretty; }
+.studio-shell h1 em,.studio-shell h2 em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; }
+.studio-shell .label { font-family: var(--font-studio), Arial, sans-serif; font-size: .78rem; letter-spacing: .025em; text-transform: none; }
+.studio-shell a:focus-visible,.studio-shell button:focus-visible { outline: 2px solid #d7a878; outline-offset: 5px; }
+.studio-shell .studio-paper a:focus-visible,.studio-shell > header :focus-visible { outline-color: #b83b20; }
+.studio-shell > header .rule-b { border-color: #19191626; }
+.studio-shell > header a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .studio-shell * { scroll-behavior: auto !important; } }

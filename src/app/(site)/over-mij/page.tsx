@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Reveal } from "@/components/site/reveal";
 import { Accent, SectionHead } from "@/components/site/section";
-import { Viewfinder } from "@/components/site/viewfinder";
 import { Arrow, LinkButton } from "@/components/ui/button";
 import { getSetting, getTexts } from "@/lib/content";
 import { md } from "@/lib/markdown";
@@ -83,7 +82,7 @@ export default async function OverMijPage() {
               Start een project <Arrow />
             </LinkButton>
             <LinkButton href={instagramUrl} target="_blank" rel="noopener noreferrer" variant="outline" size="lg">
-              Instagram ↗
+              Instagram
             </LinkButton>
           </Reveal>
         </div>
@@ -100,7 +99,7 @@ export default async function OverMijPage() {
         </Reveal>
         <Reveal className="-mx-5 mt-10 md:mx-0">
           <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
-            {wanderings.map((w, i) => (
+            {wanderings.map((w => (
               <li key={w.src} className={`group w-[72vw] shrink-0 snap-start sm:w-[44vw] md:w-auto ${w.span === 6 ? "md:col-span-6" : w.span === 4 ? "md:col-span-4" : "md:col-span-2"}`}>
                 <div className={`relative overflow-hidden bg-ink-850 ${w.span === 6 ? "aspect-[4/3] md:aspect-[3/1]" : w.span === 4 ? "aspect-[4/3] md:aspect-[2/1]" : "aspect-[4/3] md:aspect-[4/5]"}`}>
                   <Image
@@ -108,12 +107,11 @@ export default async function OverMijPage() {
                     alt={w.alt}
                     fill
                     sizes={w.span === 6 ? "(min-width: 768px) 90vw, 72vw" : w.span === 4 ? "(min-width: 768px) 60vw, 72vw" : "(min-width: 768px) 30vw, 72vw"}
-                    className="object-cover grayscale transition duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
+                    className="object-cover transition duration-700 group-hover:scale-[1.02]"
                   />
-                  <Viewfinder />
                 </div>
                 <div className="mt-3 flex justify-between font-mono text-[10px] tracking-[0.04em] text-mist uppercase">
-                  <span>{String(i + 1).padStart(2, "0")} / {w.caption}</span>
+                  <span>{w.caption}</span>
                   <span>{w.year}</span>
                 </div>
               </li>

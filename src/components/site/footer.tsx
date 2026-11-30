@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LiveClock } from "./live-clock";
 import { instagramUrl, site } from "@/lib/site";
 
 export function SiteFooter({ availability }: { availability?: string }) {
@@ -41,14 +40,14 @@ export function SiteFooter({ availability }: { availability?: string }) {
             </div>
             <div className="space-y-2.5">
               <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="block text-bone-dim hover:text-bone">
-                Instagram ↗
+                Instagram
               </a>
               <Link href="/login" className="block text-bone-dim hover:text-bone">
                 Klantportaal
               </Link>
               {/* Losse HTML-pagina, dus een gewone link in plaats van next/link. */}
               <a href="/werk/rally" className="block text-bone-dim hover:text-bone">
-                Speel Rally <span className="text-ember-soft">●</span>
+                Speel Rally
               </a>
             </div>
             <div className="space-y-2.5">
@@ -67,7 +66,7 @@ export function SiteFooter({ availability }: { availability?: string }) {
             © {year} {site.name} · {site.owner}
           </p>
           <p className="md:col-span-3">
-            Nederland · <LiveClock />
+            Nederland
           </p>
           <p className="md:col-span-3">
             KvK {site.kvk}

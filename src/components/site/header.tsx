@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
@@ -16,14 +16,14 @@ const nav = [
 export function SiteHeader({ availability }: { availability?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); menuButton.current?.focus(); } };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,10 +32,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
 
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
-        scrolled || open ? "rule-b bg-ink-950/85 backdrop-blur-xl" : "bg-gradient-to-b from-ink-950/60 to-transparent",
-      )}
+      className="fixed inset-x-0 top-0 z-50"
     >
       <div className="container-x grid h-18 grid-cols-[1fr_auto] items-center md:h-20 lg:grid-cols-12">
         <div className="flex items-center gap-8 lg:col-span-4">
@@ -55,6 +52,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
             return (
               <Link
                 key={item.href}
+                aria-current={active ? "page" : undefined}
                 href={item.href}
                 className={cn("group/nav relative text-sm transition-colors hover:text-bone", active ? "text-bone" : "text-mist")}
               >
@@ -78,11 +76,13 @@ export function SiteHeader({ availability }: { availability?: string }) {
             href="/contact?type=boeken"
             className="group/btn flex h-10 items-center gap-2.5 border border-bone/30 px-4 text-sm text-bone transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-ink-950"
           >
-            Vertel me je idee <span className="transition-transform duration-500 group-hover/btn:translate-x-1">→</span>
+            Vertel me je idee
           </Link>
         </nav>
         <button
           className="relative z-50 -mr-2 flex h-11 items-center gap-3 px-2 lg:hidden"
+          ref={menuButton}
+          aria-controls="studio-mobile-menu"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Menu sluiten" : "Menu openen"}
@@ -96,13 +96,14 @@ export function SiteHeader({ availability }: { availability?: string }) {
       </div>
 
       <div
+        id="studio-mobile-menu"
         className={cn(
           "fixed inset-0 top-18 z-40 flex flex-col bg-ink-950 px-5 pt-6 pb-8 transition-all duration-500 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
         <nav className="flex flex-col" aria-label="Mobiel menu">
-          {[{ href: "/", label: "Home" }, ...nav, { href: "/login", label: "Klantportaal" }].map((item, i) => (
+          {[{ href: "/", label: "Home" }, ...nav, { href: "/login", label: "Klantportaal" }].map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -110,7 +111,6 @@ export function SiteHeader({ availability }: { availability?: string }) {
               className="rule-b flex items-baseline justify-between py-4 font-display text-4xl font-medium tracking-[-0.04em] text-bone transition-colors hover:text-ember-soft"
             >
               {item.label}
-              <span className="font-mono text-[10px] tracking-normal text-mist">{String(i).padStart(2, "0")}</span>
             </Link>
           ))}
         </nav>
@@ -119,7 +119,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
           onClick={() => setOpen(false)}
           className="mt-auto flex h-14 items-center justify-between bg-bone px-5 font-medium text-ink-950"
         >
-          Vertel me je idee <span>→</span>
+          Vertel me je idee
         </Link>
       </div>
     </header>
