@@ -1,0 +1,15 @@
+.studio-shell { --font-display: var(--font-studio), Arial, sans-serif; --font-sans: var(--font-studio), Arial, sans-serif; font-family: var(--font-sans); }
+.studio-shell h1,.studio-shell h2,.studio-shell h3,.studio-shell .font-display { font-family: var(--font-display); font-weight: 700; }
+.studio-shell .studio-paper { background: #f0eadf; color: #191916; color-scheme: light; }
+.studio-shell .studio-paper h1,.studio-shell .studio-paper h2,.studio-shell .studio-paper h3,.studio-shell .studio-paper .text-bone,.studio-shell .studio-paper .text-bone-dim { color: #191916; }
+.studio-shell .studio-paper .text-mist { color: #625e56; }
+.studio-shell .studio-paper .border-bone\/20 { border-color: #19191640; }
+.studio-shell .studio-paper .studio-accent { color: #b83b20; }
+.studio-shell > header { background: #f0eadf; color: #191916; border-bottom: 1px solid #19191626; }
+.studio-shell > header .text-bone,.studio-shell > header .text-mist { color: #191916; }
+.studio-shell > header .bg-bone { background-color: #191916; }
+.studio-shell > header .bg-ink-950 { background-color: #f0eadf; }
+.studio-shell > header .text-ink-950 { color: #f0eadf; }
+.studio-shell > header .border-bone\/30 { border-color: #19191655; }
+.studio-shell > header a:hover { color: #b83b20; }
+.studio-shell .studio-wordmark { font-family: var(--font-studio), Arial, sans-serif; }

@@ -24,9 +24,9 @@ export default async function HomePage() {
   return (
     <div className="overflow-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="container-x pt-32 md:pt-40">
+      <section className="studio-paper pt-32 pb-12 md:pt-40"><div className="container-x">
         <div className="flex items-center justify-between border-b border-bone/20 pb-4 font-mono text-[10px] uppercase tracking-widest text-mist"><span>Independent creative studio</span><span>NL / Digital & Visual</span></div>
-        <h1 className="mt-8 text-[clamp(3.6rem,13vw,11rem)] leading-[0.79] tracking-[-0.085em]">Make it<br/><em className="text-ember-soft">matter.</em></h1>
+        <h1 className="mt-8 text-[clamp(3.6rem,13vw,11rem)] leading-[0.86] tracking-[-0.075em]">Ideas into<br/><span className="studio-accent">impact.</span></h1>
         <div className="my-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <p className="max-w-lg text-lg leading-relaxed text-bone-dim">{t["home.hero_subtitle"]}</p>
           <Link href="/portfolio" className="self-start border-b border-ember-soft pb-2 text-sm text-bone">Ontdek het werk ↗</Link>
@@ -34,6 +34,7 @@ export default async function HomePage() {
         <div className="relative aspect-[4/3] overflow-hidden bg-ink-850 md:aspect-[2.35/1]">
           {hero.src && <Image src={hero.src} alt={hero.alt ?? ""} fill priority sizes="100vw" className="object-cover"/>}
           <div className="absolute bottom-4 left-4 bg-ink-950/85 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-bone">CAP / Studio in motion</div>
+        </div>
         </div>
       </section>
       <section className="container-x py-24 md:py-36">
@@ -45,7 +46,7 @@ export default async function HomePage() {
           </Link>)}
         </div>
       </section>
-      <section className="bg-[#e9e2d6] py-24 text-[#171615] md:py-36">
+      <section className="studio-paper py-24 text-[#171615] md:py-36">
         <div className="container-x"><p className="mb-8 font-mono text-xs uppercase tracking-widest">02 / The studio</p><h2 className="max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-[#171615]">Creative by nature.<br/><em>Technical by design.</em></h2>
           <div className="mt-16 grid gap-8 md:grid-cols-2">{disciplines.map((d,i)=><Link href="/diensten" key={i} className="group border-t border-black/25 py-6"><span className="font-mono text-xs">0{i+1} /</span><h3 className="mt-4 text-4xl text-[#171615]">{d.title} <span className="text-[#805b39]">↗</span></h3><p className="mt-4 max-w-md leading-relaxed">{d.text}</p></Link>)}</div>
           <Link href="/over-mij" className="mt-12 inline-block border-b border-black pb-2">Meer over de studio ↗</Link>
