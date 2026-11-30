@@ -1,77 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FilmRoll } from "@/components/site/film-roll";
-import { HeroImage } from "@/components/site/hero-image";
-import { Reveal } from "@/components/site/reveal";
-import { Accent } from "@/components/site/section";
-import { Steps } from "@/components/site/steps";
-import { portfolioCategoryLabel } from "@/lib/categories";
 import { getHero, getPortfolio, getTexts } from "@/lib/content";
-import type { PortfolioCategory, PortfolioItem } from "@/lib/types";
+import { portfolioCategoryLabel } from "@/lib/categories";
 import { site } from "@/lib/site";
 
 export const revalidate = 300;
 
-/** Statement met kleine beelden tussen de woorden: {foto} {video} {apps} {games}. */
-function Statement({ text, portfolio }: { text: string; portfolio: PortfolioItem[] }) {
-  const pick: Record<string, PortfolioCategory[]> = {
-    foto: ["sport", "lifestyle"],
-    video: ["video", "sport"],
-    apps: ["apps", "lifestyle"],
-    games: ["games", "sport"],
-  };
-  const used = new Set<string>();
-  const imageFor = (token: string) => {
-    for (const cat of pick[token] ?? []) {
-      const hit = portfolio.find((p) => p.category === cat && !used.has(p.id));
-      if (hit) {
-        used.add(hit.id);
-        return hit;
-      }
-    }
-    return portfolio.find((p) => !used.has(p.id));
-  };
-
-  return (
-    <p className="font-display text-[2rem] leading-[1.08] font-medium tracking-[-0.04em] text-bone sm:text-5xl md:text-6xl lg:text-[4.6rem]">
-      {text.split(/(\{\w+\})/g).map((part, i) => {
-        const token = part.match(/^\{(\w+)\}$/)?.[1];
-        if (!token) return <span key={i}>{part}</span>;
-        if (!pick[token]) return null;
-        const img = imageFor(token);
-        return (
-          <span
-            key={i}
-            className="relative mx-1 inline-block h-[0.78em] w-[1.25em] -rotate-2 overflow-hidden bg-ink-800 align-[-0.04em] ring-1 ring-bone/10 transition-transform duration-500 odd:rotate-2 hover:scale-150 md:w-[1.35em]"
-          >
-            {img && <Image src={img.image_url} alt="" fill sizes="120px" className="object-cover" />}
-          </span>
-        );
-      })}
-    </p>
-  );
-}
-
 export default async function HomePage() {
   const [hero, portfolio, t] = await Promise.all([getHero(), getPortfolio(), getTexts()]);
-  const stills = portfolio.filter((p) => p.image_url);
-  // Digitaal werk eerst: apps, websites en games krijgen voorrang in de selectie.
-  const isDigital = (p: PortfolioItem) => p.category === "apps" || p.category === "games";
-  const digitalFirst = [...stills.filter(isDigital), ...stills.filter((p) => !isDigital(p))];
-  const work = digitalFirst.slice(0, 6).map((p) => ({ ...p, year: p.created_at ? String(new Date(p.created_at).getFullYear()) : "" }));
-
-  const roll = stills
-    .filter((p) => p.category === "sport" || p.category === "lifestyle")
-    .slice(0, 8)
-    .map((p) => ({ id: p.id, src: p.image_url, alt: p.alt ?? "", width: p.width, height: p.height, title: p.title }));
-  const steps = ([1, 2, 3, 4] as const)
-    .map((n) => ({ title: t[`home.step_${n}_title`], text: t[`home.step_${n}_text`] }))
-    .filter((s) => s.title.trim());
-
-  const disciplines = ([1, 2, 3, 4] as const)
-    .map((n) => ({ title: t[`home.block_${n}_title`], text: t[`home.block_${n}_text`], tag: t[`home.block_${n}_tag`] }))
-    .filter((d) => d.title.trim());
-
+  const work = portfolio.filter(p => p.image_url).slice(0, 6);
+  const disciplines = ([1,2,3,4] as const).map(n => ({title:t[`home.block_${n}_title`],text:t[`home.block_${n}_text`]})).filter(d => d.title.trim());
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -83,142 +21,37 @@ export default async function HomePage() {
     areaServed: { "@type": "Country", name: "Nederland" },
     sameAs: [`https://instagram.com/${site.instagram}`],
   };
-
   return (
-    <>
+    <div className="overflow-hidden">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      {/* Hero: het scherm als één frame op de film */}
-      <section className="relative flex min-h-[min(760px,100svh)] flex-col overflow-hidden">
-        <HeroImage src={hero.src} alt={hero.alt} />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-ink-950/30" />
-
-        <div className="container-x relative mt-auto pt-36 pb-12 md:pb-20">
-          <p className="mb-5 font-mono text-[10px] tracking-[0.08em] text-ember-soft uppercase">Onafhankelijke creatieve studio — {site.name}</p>
-          <h1 className="max-w-[13ch] text-[3.2rem] leading-[0.9] sm:text-7xl md:text-8xl lg:text-[9rem]">
-            <Accent text={t["home.hero_title"]} />
-          </h1>
-          <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-md text-[15px] leading-relaxed text-bone-dim md:text-base">{t["home.hero_subtitle"]}</p>
-            <Link
-              href="/contact?type=boeken"
-              className="group inline-flex items-center gap-4 self-start border-b border-bone pb-1.5 font-display text-2xl font-medium tracking-[-0.03em] text-bone transition-colors hover:border-ember-soft hover:text-ember-soft md:self-auto md:text-3xl"
-            >
-              {t["home.hero_button"]}
-              <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
-            </Link>
-          </div>
+      <section className="container-x pt-32 md:pt-40">
+        <div className="flex items-center justify-between border-b border-bone/20 pb-4 font-mono text-[10px] uppercase tracking-widest text-mist"><span>Independent creative studio</span><span>NL / Digital & Visual</span></div>
+        <h1 className="mt-8 text-[clamp(3.6rem,13vw,11rem)] leading-[0.79] tracking-[-0.085em]">Make it<br/><em className="text-ember-soft">matter.</em></h1>
+        <div className="my-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-lg text-lg leading-relaxed text-bone-dim">{t["home.hero_subtitle"]}</p>
+          <Link href="/portfolio" className="self-start border-b border-ember-soft pb-2 text-sm text-bone">Ontdek het werk ↗</Link>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden bg-ink-850 md:aspect-[2.35/1]">
+          {hero.src && <Image src={hero.src} alt={hero.alt ?? ""} fill priority sizes="100vw" className="object-cover"/>}
+          <div className="absolute bottom-4 left-4 bg-ink-950/85 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-bone">CAP / Studio in motion</div>
         </div>
       </section>
-
-      {/* Statement */}
-      <section className="container-x pt-28 md:pt-44">
-        <Reveal className="max-w-6xl">
-          <Statement text={t["home.statement"]} portfolio={stills} />
-        </Reveal>
-      </section>
-
-      {/* Disciplines als index */}
-      <section className="container-x pt-28 md:pt-40">
-        <div className="grid gap-6 md:grid-cols-12">
-          <p className="font-mono text-[10px] tracking-[0.08em] text-mist uppercase md:col-span-3">Wat ik doe</p>
-          <ul className="md:col-span-9">
-            {disciplines.map((d, i) => (
-              <li key={i} className="border-t border-ink-600">
-                <Link href="/diensten" className="group relative grid gap-3 py-7 md:grid-cols-9 md:gap-6 md:py-9">
-                  <h2 className="text-5xl transition-colors duration-500 group-hover:text-ember-soft md:col-span-4 md:text-6xl">
-                    {d.title}
-                    {d.tag && <sup className="ml-2 align-super font-mono text-[10px] font-normal tracking-[0.08em] text-ember-soft uppercase">{d.tag}</sup>}
-                  </h2>
-                  <p className="max-w-md leading-relaxed text-mist transition-colors duration-500 group-hover:text-bone-dim md:col-span-4 md:pt-2">{d.text}</p>
-                  <span
-                    aria-hidden
-                    className="hidden justify-end pt-2 font-display text-3xl text-ember-soft opacity-0 transition-all duration-500 ease-[var(--ease-film)] group-hover:translate-x-0 group-hover:opacity-100 md:col-span-1 md:flex md:-translate-x-3"
-                  >
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <section className="container-x py-24 md:py-36">
+        <div className="mb-12 flex items-end justify-between gap-4"><div><p className="label mb-4">01 / Portfolio</p><h2 className="text-6xl md:text-8xl">Selected <em className="text-ember-soft">work.</em></h2></div><Link href="/portfolio" className="shrink-0 text-sm text-bone underline underline-offset-8">Alles ↗</Link></div>
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-12">
+          {work.map((item,i)=><Link key={item.id} href="/portfolio" className={`group block ${i%3===0?"md:col-span-8":i%3===1?"md:col-span-4 md:mt-28":"md:col-span-7 md:col-start-4"}`}>
+            <div className={`relative overflow-hidden bg-ink-850 ${i%3===1?"aspect-[4/5]":"aspect-[3/2]"}`}><Image src={item.image_url} alt={item.alt ?? item.title ?? ""} fill sizes="(min-width:768px) 65vw,100vw" className="object-cover transition-transform duration-700 group-hover:scale-105"/></div>
+            <div className="mt-4 flex justify-between gap-4 border-b border-bone/20 pb-4"><div><p className="label">{portfolioCategoryLabel[item.category]}</p><h3 className="mt-2 text-2xl">{item.title ?? item.alt ?? "Project"}</h3></div><span className="text-ember-soft">↗</span></div>
+          </Link>)}
         </div>
       </section>
-
-      {/* Werk */}
-      {work.length > 0 && (
-        <section className="container-x pt-28 md:pt-40">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
-            <h2 className="text-5xl md:text-7xl">
-              <Accent text={t["home.work_title"]} />
-            </h2>
-            <Link href="/portfolio" className="arrow-link shrink-0 pb-2 text-sm text-bone-dim hover:text-bone">
-              Alles bekijken <span className="arrow">→</span>
-            </Link>
-          </div>
-          <div className="grid gap-x-6 gap-y-12 md:grid-cols-12">
-            {work.map((item, i) => (
-              <Link key={item.id} href="/portfolio" className={`group block ${i % 3 === 0 ? "md:col-span-7" : i % 3 === 1 ? "md:col-span-5 md:mt-16" : "md:col-span-12 md:w-2/3"}`}>
-                <div className="relative aspect-[4/3] overflow-hidden bg-ink-850">
-                  <Image src={item.image_url} alt={item.alt ?? item.title ?? ""} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
-                </div>
-                <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-ink-600 pb-4">
-                  <div><p className="label text-ember-soft">{portfolioCategoryLabel[item.category]}</p><h3 className="mt-2 text-2xl">{item.title ?? item.alt ?? "Project"}</h3></div>
-                  <span className="text-xl text-ember-soft" aria-hidden>↗</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Filmrol: schuift alleen mee met scrollen */}
-      {roll.length > 2 && (
-        <FilmRoll
-          frames={roll}
-          title={<Accent text={t["home.roll_title"]} />}
-          label={`${roll.length} frames — scroll`}
-        />
-      )}
-
-      {/* Werkwijze */}
-      <section className="container-x pt-28 md:pt-44">
-        <figure className="grid gap-8 md:grid-cols-12">
-          <figcaption className="font-mono text-[10px] tracking-[0.08em] text-mist uppercase md:col-span-3">Werkwijze</figcaption>
-          <blockquote className="md:col-span-8">
-            <p className="serif text-4xl leading-[1.1] text-bone md:text-6xl">
-              <span className="text-ember-soft">{t["home.approach_title"]}.</span> {t["home.approach_text"]}
-            </p>
-            <p className="mt-8 font-mono text-[10px] tracking-[0.08em] text-mist uppercase">— Cheryl, {site.name}</p>
-          </blockquote>
-        </figure>
-        <div className="mt-16 grid md:mt-24 md:grid-cols-12">
-          <div className="md:col-span-9 md:col-start-4">
-            <Steps steps={steps} />
-          </div>
+      <section className="bg-[#e9e2d6] py-24 text-[#171615] md:py-36">
+        <div className="container-x"><p className="mb-8 font-mono text-xs uppercase tracking-widest">02 / The studio</p><h2 className="max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-[#171615]">Creative by nature.<br/><em>Technical by design.</em></h2>
+          <div className="mt-16 grid gap-8 md:grid-cols-2">{disciplines.map((d,i)=><Link href="/diensten" key={i} className="group border-t border-black/25 py-6"><span className="font-mono text-xs">0{i+1} /</span><h3 className="mt-4 text-4xl text-[#171615]">{d.title} <span className="text-[#805b39]">↗</span></h3><p className="mt-4 max-w-md leading-relaxed">{d.text}</p></Link>)}</div>
+          <Link href="/over-mij" className="mt-12 inline-block border-b border-black pb-2">Meer over de studio ↗</Link>
         </div>
       </section>
-
-      {/* Afsluiter: één grote link */}
-      <section className="container-x pt-28 md:pt-44">
-        <p className="font-mono text-[10px] tracking-[0.08em] text-mist uppercase">{t["home.cta_title"]}</p>
-        <Link
-          href="/contact?type=offerte"
-          className="group mt-4 flex items-end justify-between gap-6 border-b border-ink-600 pb-6 transition-colors hover:border-ember"
-        >
-          <span className="font-display text-[3.2rem] leading-[0.9] font-semibold tracking-[-0.05em] text-bone transition-colors duration-500 group-hover:text-ember-soft sm:text-7xl md:text-8xl lg:text-[9.5rem]">
-            <Accent text={t["home.cta_link"]} className="font-normal" />
-          </span>
-          <span className="mb-2 font-display text-4xl text-bone transition-transform duration-500 group-hover:translate-x-3 group-hover:-rotate-45 md:text-7xl">
-            →
-          </span>
-        </Link>
-        <div className="mt-5 flex flex-col justify-between gap-2 text-sm text-mist md:flex-row">
-          <span>{t["home.cta_button"]}</span>
-          <a href={`mailto:${site.email}`} className="text-bone-dim hover:text-bone">
-            {site.email}
-          </a>
-        </div>
-      </section>
-    </>
+      <section className="container-x py-24 md:py-36"><p className="label mb-6">03 / Contact</p><Link href="/contact?type=offerte" className="group block"><h2 className="text-[clamp(3.5rem,10vw,9rem)] leading-[0.85]">Let's make<br/><em className="text-ember-soft">something.</em> <span className="inline-block transition-transform group-hover:translate-x-2">↗</span></h2></Link><p className="mt-8 text-bone-dim">{t["home.cta_button"]}</p><a className="mt-4 inline-block underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a></section>
+    </div>
   );
 }
