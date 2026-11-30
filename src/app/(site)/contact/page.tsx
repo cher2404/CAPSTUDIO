@@ -25,7 +25,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const [{ pakket, type }, t] = await Promise.all([searchParams, getTexts()]);
 
   return (
-    <div className="container-x pt-32 md:pt-44">
+    <div className="container-x studio-personal pt-32 md:pt-44">
       <Reveal>
         <p className="label">
           Contact

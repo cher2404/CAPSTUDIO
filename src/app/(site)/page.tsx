@@ -8,7 +8,7 @@ export const revalidate = 300;
 
 export default async function HomePage() {
   const [hero, portfolio, t] = await Promise.all([getHero(), getPortfolio(), getTexts()]);
-  const work = portfolio.filter(p => p.image_url).slice(0, 6);
+  const work = portfolio.filter(p => p.image_url && !p.id.startsWith("demo-")).slice(0, 6);
   const disciplines = ([1,2,3,4] as const).map(n => ({title:t[`home.block_${n}_title`],text:t[`home.block_${n}_text`]})).filter(d => d.title.trim());
   const jsonLd = {
     "@context": "https://schema.org",
@@ -26,7 +26,7 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="studio-paper pt-32 pb-12 md:pt-40"><div className="container-x">
         <div className="flex items-center justify-between border-b border-bone/20 pb-4 font-mono text-[10px] uppercase tracking-widest text-mist"><span>Independent creative studio</span><span>NL / Digital & Visual</span></div>
-        <h1 className="mt-8 text-[clamp(3.6rem,13vw,11rem)] leading-[0.86] tracking-[-0.075em]">Ideas into<br/><span className="studio-accent">impact.</span></h1>
+        <h1 className="mt-8 text-[clamp(2.6rem,7.8vw,7.5rem)] leading-[0.86] tracking-[-0.075em]">Creative by nature.<br/><span className="studio-accent">Technical by design.</span></h1>
         <div className="my-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <p className="max-w-lg text-lg leading-relaxed text-bone-dim">{t["home.hero_subtitle"]}</p>
           <Link href="/portfolio" className="self-start border-b border-ember-soft pb-2 text-sm text-bone">Ontdek het werk ↗</Link>
@@ -47,12 +47,12 @@ export default async function HomePage() {
         </div>
       </section>
       <section className="studio-paper py-24 text-[#171615] md:py-36">
-        <div className="container-x"><p className="mb-8 font-mono text-xs uppercase tracking-widest">02 / The studio</p><h2 className="max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-[#171615]">Creative by nature.<br/><em>Technical by design.</em></h2>
+        <div className="container-x"><p className="mb-8 font-mono text-xs uppercase tracking-widest">02 / The studio</p><h2 className="max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-[#171615]">Van idee naar<br/><em>iets eigens.</em></h2>
           <div className="mt-16 grid gap-8 md:grid-cols-2">{disciplines.map((d,i)=><Link href="/diensten" key={i} className="group border-t border-black/25 py-6"><span className="font-mono text-xs">0{i+1} /</span><h3 className="mt-4 text-4xl text-[#171615]">{d.title} <span className="text-[#805b39]">↗</span></h3><p className="mt-4 max-w-md leading-relaxed">{d.text}</p></Link>)}</div>
           <Link href="/over-mij" className="mt-12 inline-block border-b border-black pb-2">Meer over de studio ↗</Link>
         </div>
       </section>
-      <section className="container-x py-24 md:py-36"><p className="label mb-6">03 / Contact</p><Link href="/contact?type=offerte" className="group block"><h2 className="text-[clamp(3.5rem,10vw,9rem)] leading-[0.85]">Let's make<br/><em className="text-ember-soft">something.</em> <span className="inline-block transition-transform group-hover:translate-x-2">↗</span></h2></Link><p className="mt-8 text-bone-dim">{t["home.cta_button"]}</p><a className="mt-4 inline-block underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a></section>
+      <section className="container-x py-24 md:py-36"><p className="label mb-6">03 / Contact</p><Link href="/contact?type=offerte" className="group block"><h2 className="text-[clamp(3.5rem,10vw,9rem)] leading-[0.85]">Vertel me<br/><em className="text-ember-soft">over je idee.</em> <span className="inline-block transition-transform group-hover:translate-x-2">↗</span></h2></Link><p className="mt-8 text-bone-dim">{t["home.cta_button"]}</p><a className="mt-4 inline-block underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a></section>
     </div>
   );
 }

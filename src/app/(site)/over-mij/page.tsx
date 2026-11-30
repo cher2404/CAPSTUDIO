@@ -20,7 +20,7 @@ export default async function OverMijPage() {
   const [portrait, t] = await Promise.all([getSetting("about_image", ""), getTexts()]);
 
   return (
-    <div className="container-x pt-32 md:pt-44">
+    <div className="container-x studio-personal pt-32 md:pt-44">
       <Reveal>
         <p className="label">
           Over mij

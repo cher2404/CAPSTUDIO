@@ -13,3 +13,7 @@
 .studio-shell > header .border-bone\/30 { border-color: #19191655; }
 .studio-shell > header a:hover { color: #b83b20; }
 .studio-shell .studio-wordmark { font-family: var(--font-studio), Arial, sans-serif; }
+
+.studio-shell .studio-paper em { color: #b83b20; }
+.studio-shell .studio-personal h1 { font-size: clamp(3rem, 8vw, 7rem); }
+.studio-shell .studio-paper .label { color: #625e56; }
