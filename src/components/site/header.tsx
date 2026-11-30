@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/diensten", label: "Diensten" },
+  { href: "/playground", label: "Playground" },
   { href: "/over-mij", label: "Over mij" },
   { href: "/contact", label: "Contact" },
 ];
@@ -35,7 +36,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
       className="fixed inset-x-0 top-0 z-50"
     >
       <div className="container-x grid h-18 grid-cols-[1fr_auto] items-center md:h-20 lg:grid-cols-12">
-        <div className="flex items-center gap-8 lg:col-span-4">
+        <div className="flex items-center gap-8 lg:col-span-3">
           <Logo />
           {availability && (
             <span className="hidden items-center gap-2 text-xs text-mist xl:flex">
@@ -46,7 +47,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
             </span>
           )}
         </div>
-        <nav className="hidden items-center gap-5 lg:col-span-8 lg:flex lg:justify-end" aria-label="Hoofdmenu">
+        <nav className="hidden items-center gap-4 lg:col-span-9 lg:flex lg:justify-end" aria-label="Hoofdmenu">
           {nav.map((item) => {
             const active = pathname.startsWith(item.href);
             return (

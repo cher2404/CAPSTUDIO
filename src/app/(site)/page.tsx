@@ -1,4 +1,3 @@
-import { StudioLab } from "@/components/site/studio-lab";
 import Image from "next/image";
 import Link from "next/link";
 import { getHero, getPortfolio, getTexts } from "@/lib/content";
@@ -45,7 +44,7 @@ export default async function HomePage() {
           </Link>)}
         </div>
       </section>
-      {work[0] && <StudioLab src={work[0].image_url} alt={work[0].alt ?? work[0].title ?? "Portfoliofoto"} />}
+      <section className="container-x border-t border-bone/20 py-16 md:py-24"><div className="grid gap-8 md:grid-cols-2 md:items-end"><h2 className="text-5xl md:text-7xl">Ruimte om te experimenteren.</h2><div><p className="max-w-md text-bone-dim">In mijn playground onderzoek ik wat er mogelijk is wanneer beeld, interactie en code samenkomen.</p><Link href="/playground" className="mt-6 inline-block border-b border-current pb-2">Ontdek de playground</Link></div></div></section>
       <section className="studio-paper py-24 text-[#171615] md:py-36">
         <div className="container-x"><p className="mb-8 text-sm font-medium">De studio</p><h2 className="max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-[#171615]">Van idee naar<br/><em>iets eigens.</em></h2>
           <div className="mt-16 grid gap-8 md:grid-cols-2">{disciplines.map((d,i)=><Link href="/diensten" key={i} className="group border-t border-black/25 py-6"><h3 className="text-3xl text-[#171615]">{d.title} </h3><p className="mt-4 max-w-md leading-relaxed">{d.text}</p></Link>)}</div>

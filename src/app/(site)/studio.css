@@ -32,3 +32,5 @@
 
 .studio-thirds { background-image: linear-gradient(to right, transparent calc(33.333% - .5px), #fff9 33.333%, transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), #fff9 66.666%, transparent calc(66.666% + .5px)), linear-gradient(to bottom, transparent calc(33.333% - .5px), #fff9 33.333%, transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), #fff9 66.666%, transparent calc(66.666% + .5px)); }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .studio-hero-frame img { animation: studio-frame linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; } @keyframes studio-frame { from { transform: scale(1.08); } to { transform: scale(1); } } } }
+
+@media (prefers-reduced-motion: no-preference) { .studio-shell main { animation: studio-page-enter 280ms ease-out both; } @keyframes studio-page-enter { from { opacity: .65; } to { opacity: 1; } } }
