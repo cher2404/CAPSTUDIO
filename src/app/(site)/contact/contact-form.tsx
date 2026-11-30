@@ -14,7 +14,7 @@ export function ContactForm({ defaultType }: { defaultType?: string }) {
   if (state?.ok) {
     return (
       <div className="rounded-2xl border border-moss/30 bg-moss/10 p-8">
-        <p className="font-display text-3xl text-bone">Top, dank je!</p>
+        <p className="font-display text-3xl text-bone">Bedankt voor je bericht!</p>
         <p className="mt-3 text-mist">{state.message}</p>
       </div>
     );
@@ -44,7 +44,7 @@ export function ContactForm({ defaultType }: { defaultType?: string }) {
         <Input name="date" placeholder="Bijv. eind oktober, liefst in het weekend" />
       </Field>
       <Field label="Vertel over je idee">
-        <Textarea name="message" required rows={6} placeholder="Wat voor beelden zoek je, waarvoor ga je ze gebruiken en heb je al een locatie in gedachten?" />
+        <Textarea name="message" required rows={6} placeholder="Wat wil je graag maken? Vertel me iets over je idee, wensen of planning." />
       </Field>
       <div aria-hidden className="absolute -left-[9999px]">
         <label>

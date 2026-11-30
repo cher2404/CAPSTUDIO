@@ -1,0 +1,38 @@
+.studio-shell { --font-display: var(--font-studio), Arial, sans-serif; --font-sans: var(--font-studio), Arial, sans-serif; font-family: var(--font-sans); }
+.studio-shell h1,.studio-shell h2,.studio-shell h3,.studio-shell .font-display { font-family: var(--font-display); font-weight: 700; }
+.studio-shell .studio-paper { background: #f0eadf; color: #191916; color-scheme: light; }
+.studio-shell .studio-paper h1,.studio-shell .studio-paper h2,.studio-shell .studio-paper h3,.studio-shell .studio-paper .text-bone,.studio-shell .studio-paper .text-bone-dim { color: #191916; }
+.studio-shell .studio-paper .text-mist { color: #625e56; }
+.studio-shell .studio-paper .border-bone\/20 { border-color: #19191640; }
+.studio-shell .studio-paper .studio-accent { color: #b83b20; }
+.studio-shell > header { background: #f0eadf; color: #191916; border-bottom: 1px solid #19191626; }
+.studio-shell > header .text-bone,.studio-shell > header .text-mist { color: #191916; }
+.studio-shell > header .bg-bone { background-color: #191916; }
+.studio-shell > header .bg-ink-950 { background-color: #f0eadf; }
+.studio-shell > header .text-ink-950 { color: #f0eadf; }
+.studio-shell > header .border-bone\/30 { border-color: #19191655; }
+.studio-shell > header a:hover { color: #b83b20; }
+.studio-shell .studio-wordmark { font-family: var(--font-studio), Arial, sans-serif; }
+
+.studio-shell .studio-paper em { color: #b83b20; }
+.studio-shell .studio-personal h1 { font-size: clamp(3rem, 8vw, 7rem); }
+.studio-shell .studio-paper .label { color: #625e56; }
+
+/* Public studio only: deliberate type rhythm, visible focus, restrained motion. */
+.studio-shell { --studio-paper: #f0eadf; --studio-ink: #191916; --studio-accent: #b83b20; }
+.studio-shell h1,.studio-shell h2 { text-wrap: balance; }
+.studio-shell p { text-wrap: pretty; }
+.studio-shell h1 em,.studio-shell h2 em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; }
+.studio-shell .label { font-family: var(--font-studio), Arial, sans-serif; font-size: .78rem; letter-spacing: .025em; text-transform: none; }
+.studio-shell a:focus-visible,.studio-shell button:focus-visible { outline: 2px solid #d7a878; outline-offset: 5px; }
+.studio-shell .studio-paper a:focus-visible,.studio-shell > header :focus-visible { outline-color: #b83b20; }
+.studio-shell > header .rule-b { border-color: #19191626; }
+.studio-shell > header a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .studio-shell * { scroll-behavior: auto !important; } }
+
+.studio-thirds { background-image: linear-gradient(to right, transparent calc(33.333% - .5px), #fff9 33.333%, transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), #fff9 66.666%, transparent calc(66.666% + .5px)), linear-gradient(to bottom, transparent calc(33.333% - .5px), #fff9 33.333%, transparent calc(33.333% + .5px), transparent calc(66.666% - .5px), #fff9 66.666%, transparent calc(66.666% + .5px)); }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .studio-hero-frame img { animation: studio-frame linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; } @keyframes studio-frame { from { transform: scale(1.08); } to { transform: scale(1); } } } }
+
+@media (prefers-reduced-motion: no-preference) { .studio-shell .studio-route { animation: studio-page-enter 280ms ease-out both; } @keyframes studio-page-enter { from { opacity: .25; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } } }
+
+.studio-experiment input[type=range] { accent-color: #b83b20; width:100%; }

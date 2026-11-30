@@ -5,8 +5,9 @@ import { site } from "@/lib/site";
 export function Logo({ className, compact = false, href = "/" }: { className?: string; compact?: boolean; href?: string }) {
   return (
     <Link href={href} className={cn("group inline-flex flex-col leading-none", className)} aria-label={`${site.name}, ${site.tagline}`}>
-      <span className="font-display text-[1.35rem] font-semibold tracking-[-0.04em] text-bone md:text-2xl">
-        CAP Media <em className="font-normal text-ember-soft transition-colors duration-500 group-hover:text-bone">Studio</em>
+      <span className="flex items-center gap-2">
+        <span className="studio-wordmark text-3xl font-bold leading-none tracking-[-0.12em]">CAP<span className="text-[#ff633d]">.</span></span>
+        <span className="text-[9px] font-bold uppercase leading-tight tracking-[0.12em]">Media<br/>Studio</span>
       </span>
       {!compact && <span className="label mt-1.5 text-[9px] tracking-[0.06em] md:text-[10px]">{site.tagline}</span>}
     </Link>

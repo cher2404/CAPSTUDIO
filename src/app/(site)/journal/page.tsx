@@ -1,0 +1,3 @@
+import Link from "next/link";
+export const metadata={title:"Journal",description:"Notities over design, beeld en technologie."};
+export default function Journal(){return <><section className="studio-paper pt-32 pb-20"><div className="container-x"><h1 className="text-6xl md:text-9xl">Journal.</h1><p className="mt-8 max-w-xl text-xl">Notities over design, fotografie, code en het creatieve proces.</p></div></section><section className="container-x py-20"><h2 className="text-4xl">In ontwikkeling</h2><p className="mt-5 max-w-lg">Hier verschijnt ruimte voor nieuwe verhalen en inzichten uit de studio. Bekijk ondertussen de experimenten in de Playground.</p><Link href="/playground" className="mt-8 inline-block underline underline-offset-4">Playground</Link></section></>}

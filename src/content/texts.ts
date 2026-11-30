@@ -13,11 +13,11 @@ export const textDefs = {
   },
 
   // Home
-  "home.hero_title": { page: "Home", label: "Kop", default: "Creatieve studio voor web, apps en games" },
+  "home.hero_title": { page: "Home", label: "Kop", default: "Creative by nature. Technical by design." },
   "home.hero_subtitle": {
     page: "Home",
     label: "Ondertitel",
-    default: "Websites, apps en games die goed werken en opvallen. En omdat ik ook fotografeer en film, maak ik het beeld er meteen bij.",
+    default: "Ik ben Cheryl, de maker achter CAP Media Studio. In mijn onafhankelijke studio komen beeld, design en technologie samen. Ik ontwerp en bouw websites, apps en games, en maak foto’s en video’s met een eigen karakter.",
     multiline: true,
   },
   "home.hero_button": { page: "Home", label: "Knop", default: "Start een project" },
@@ -25,7 +25,7 @@ export const textDefs = {
   "home.block_1_text": {
     page: "Home",
     label: "Discipline 1: tekst",
-    default: "Sites die snel laden, goed vindbaar zijn en er net zo goed uitzien als je merk. Van een onepager tot een complete bedrijfssite.",
+    default: "Ik ontwerp en bouw websites die passen bij jou en prettig werken voor je bezoekers.",
     multiline: true,
   },
   "home.block_1_tag": { page: "Home", label: "Discipline 1: label (optioneel)", default: "" },
@@ -33,7 +33,7 @@ export const textDefs = {
   "home.block_2_text": {
     page: "Home",
     label: "Discipline 2: tekst",
-    default: "Webapps, klantportalen en prototypes. Van idee en ontwerp tot iets dat je klanten echt gebruiken.",
+    default: "Ik vertaal ideeën naar praktische apps, klantportalen en prototypes. Ik denk graag mee over hoe iets slimmer kan.",
     multiline: true,
   },
   "home.block_2_tag": { page: "Home", label: "Discipline 2: label (optioneel)", default: "" },
@@ -41,7 +41,7 @@ export const textDefs = {
   "home.block_3_text": {
     page: "Home",
     label: "Discipline 3: tekst",
-    default: "Minigames en speelse, interactieve ervaringen. Voor een campagne, een event of gewoon omdat het kan.",
+    default: "Games zijn mijn creatieve speeltuin. Ik combineer techniek en creativiteit in kleine interactieve ervaringen.",
     multiline: true,
   },
   "home.block_3_tag": { page: "Home", label: "Discipline 3: label (optioneel)", default: "Lab" },
@@ -49,7 +49,7 @@ export const textDefs = {
   "home.block_4_text": {
     page: "Home",
     label: "Discipline 4: tekst",
-    default: "Het beeld erbij: portretten, sfeer en korte clips in dezelfde stijl als je site. Zo klopt alles met elkaar.",
+    default: "Ik fotografeer en film met aandacht voor licht, sfeer en karakter.",
     multiline: true,
   },
   "home.block_4_tag": { page: "Home", label: "Discipline 4: label (optioneel)", default: "" },
@@ -98,24 +98,24 @@ export const textDefs = {
   "home.roll_title": { page: "Home", label: "Kop filmrol", default: "Van de rol" },
   "home.work_title": { page: "Home", label: "Kop portfolio-selectie", default: "Geselecteerd werk" },
   "home.cta_title": { page: "Home", label: "Afsluiter", default: "Benieuwd wat ik voor jou kan doen?" },
-  "home.cta_link": { page: "Home", label: "Afsluiter: grote link (laatste woord wordt cursief)", default: "Laten we praten" },
-  "home.cta_button": { page: "Home", label: "Afsluiter: knop", default: "Vraag een vrijblijvende offerte aan" },
+  "home.cta_link": { page: "Home", label: "Afsluiter: grote link (laatste woord wordt cursief)", default: "Vertel me over je idee" },
+  "home.cta_button": { page: "Home", label: "Afsluiter: knop", default: "Een eerste gesprek is vrijblijvend." },
 
   // Portfolio
-  "portfolio.title": { page: "Portfolio", label: "Kop", default: "Portfolio" },
+  "portfolio.title": { page: "Portfolio", label: "Kop", default: "Een kijkje in mijn werk" },
   "portfolio.intro": {
     page: "Portfolio",
     label: "Intro",
-    default: "Een selectie uit recent werk: websites, apps, games en beeld. Klik op een project om het groot te bekijken.",
+    default: "Hier vind je een selectie van wat ik maak: van digitale projecten tot fotografie en film.",
     multiline: true,
   },
 
   // Diensten
-  "diensten.title": { page: "Diensten en tarieven", label: "Kop", default: "Diensten en tarieven" },
+  "diensten.title": { page: "Diensten en tarieven", label: "Kop", default: "Wat ik voor je kan maken" },
   "diensten.intro": {
     page: "Diensten en tarieven",
     label: "Intro",
-    default: "Van een website of app tot een minigame of fotoshoot. Twijfel je wat je nodig hebt? Vraag een offerte aan, dan denk ik met je mee.",
+    default: "Heb je een idee voor een website, app, game of fotoshoot? Ik denk graag met je mee. Hieronder vind je mijn diensten en tarieven.",
     multiline: true,
   },
   "diensten.beeld_title": { page: "Diensten en tarieven", label: "Sectie foto en video: titel", default: "Foto en video" },
@@ -158,8 +158,7 @@ export const textDefs = {
   "over.intro": {
     page: "Over mij",
     label: "Korte tekst",
-    default:
-      "Ik ben Cheryl. Ik bouw websites, apps en games, en ik fotografeer en film. Dat maakt het makkelijk: je site en je beeld komen van één plek en kloppen meteen met elkaar.",
+    default: "Ik ben de maker achter CAP Media Studio. Ik word enthousiast van mooie beelden, slimme oplossingen en het proces van een idee tot iets dat echt werkt.",
     multiline: true,
   },
   "over.story": {
@@ -178,17 +177,17 @@ export const textDefs = {
   "over.gallery_intro": {
     page: "Over mij",
     label: "Tekst bij fotostrook",
-    default: "Als niemand me boekt, fotografeer ik vooral steden, licht en kleine dingen. Hier leerde ik kijken.",
+    default: "Ook buiten opdrachten neem ik graag mijn camera mee. Ik let op licht, lijnen en kleine details.",
     multiline: true,
   },
 
   // Contact
-  "contact.title": { page: "Contact", label: "Kop", default: "Laten we iets moois maken" },
-  "contact.title_quote": { page: "Contact", label: "Kop bij offerteaanvraag", default: "Vraag een offerte aan" },
+  "contact.title": { page: "Contact", label: "Kop", default: "Vertel me over je idee" },
+  "contact.title_quote": { page: "Contact", label: "Kop bij offerteaanvraag", default: "Samen kijken wat er mogelijk is" },
   "contact.intro": {
     page: "Contact",
     label: "Intro",
-    default: "Een shoot, een website, een app of een gek idee: vertel me kort wat je zoekt. Ik reageer binnen twee werkdagen, en je krijgt direct toegang tot je eigen klantportaal.",
+    default: "Heb je al een concreet plan of nog maar een eerste idee? Stuur me gerust een bericht. Ik denk graag met je mee. Binnen twee werkdagen hoor je van me en krijg je toegang tot je klantportaal.",
     multiline: true,
   },
 } satisfies Record<string, TextDef>;

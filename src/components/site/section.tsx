@@ -38,7 +38,7 @@ export function SectionHead({
 /** Paginakop: index-label, grote titel met accent, intro rechts. */
 export function PageIntro({ label, title, intro }: { label: string; title: string; intro?: string }) {
   return (
-    <div className="container-x pt-32 md:pt-44">
+    <div className="studio-paper"><div className="container-x pt-32 pb-16 md:pt-44 md:pb-24">
       <Reveal>
         <p className="label">{label}</p>
       </Reveal>
@@ -54,6 +54,6 @@ export function PageIntro({ label, title, intro }: { label: string; title: strin
           </Reveal>
         )}
       </div>
-    </div>
+    </div></div>
   );
 }
