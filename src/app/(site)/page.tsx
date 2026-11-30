@@ -1,3 +1,4 @@
+import { StudioLab } from "@/components/site/studio-lab";
 import Image from "next/image";
 import Link from "next/link";
 import { getHero, getPortfolio, getTexts } from "@/lib/content";
@@ -30,7 +31,7 @@ export default async function HomePage() {
           <p className="max-w-lg text-lg leading-relaxed text-bone-dim">{t["home.hero_subtitle"]}</p>
           <Link href="/portfolio" className="self-start border-b border-ember-soft pb-2 text-sm text-bone">Ontdek het werk</Link>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden bg-ink-850 md:aspect-[2/1]">
+        <div className="studio-hero-frame relative aspect-[4/3] overflow-hidden bg-ink-850 md:aspect-[2/1]">
           {hero.src && <Image src={hero.src} alt={hero.alt ?? ""} fill priority sizes="100vw" className="object-cover"/>}
         </div>
         </div>
@@ -44,6 +45,7 @@ export default async function HomePage() {
           </Link>)}
         </div>
       </section>
+      {work[0] && <StudioLab src={work[0].image_url} alt={work[0].alt ?? work[0].title ?? "Portfoliofoto"} />}
       <section className="studio-paper py-24 text-[#171615] md:py-36">
         <div className="container-x"><p className="mb-8 text-sm font-medium">De studio</p><h2 className="max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.95] text-[#171615]">Van idee naar<br/><em>iets eigens.</em></h2>
           <div className="mt-16 grid gap-8 md:grid-cols-2">{disciplines.map((d,i)=><Link href="/diensten" key={i} className="group border-t border-black/25 py-6"><h3 className="text-3xl text-[#171615]">{d.title} </h3><p className="mt-4 max-w-md leading-relaxed">{d.text}</p></Link>)}</div>
