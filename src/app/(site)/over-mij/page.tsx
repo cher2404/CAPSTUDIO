@@ -99,7 +99,7 @@ export default async function OverMijPage() {
         </Reveal>
         <Reveal className="-mx-5 mt-10 md:mx-0">
           <ul className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
-            {wanderings.map((w => (
+            {wanderings.map((w) => (
               <li key={w.src} className={`group w-[72vw] shrink-0 snap-start sm:w-[44vw] md:w-auto ${w.span === 6 ? "md:col-span-6" : w.span === 4 ? "md:col-span-4" : "md:col-span-2"}`}>
                 <div className={`relative overflow-hidden bg-ink-850 ${w.span === 6 ? "aspect-[4/3] md:aspect-[3/1]" : w.span === 4 ? "aspect-[4/3] md:aspect-[2/1]" : "aspect-[4/3] md:aspect-[4/5]"}`}>
                   <Image
