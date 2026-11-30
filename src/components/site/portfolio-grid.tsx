@@ -101,12 +101,12 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
       ) : visible.length === 0 ? (
         <p className="py-20 text-center text-mist">Hier komt binnenkort nieuw werk te staan.</p>
       ) : (
-        <div className="columns-1 gap-3 sm:columns-2 md:gap-4 lg:columns-3">
+        <div className="columns-1 gap-6 sm:columns-2 md:gap-8">
           {visible.map((item, i) => (
             <button
               key={item.id}
               onClick={() => setActive(i)}
-              className="group relative mb-3 block w-full animate-fade-in overflow-hidden bg-ink-850 md:mb-5"
+              className="group relative mb-6 block w-full break-inside-avoid animate-fade-in overflow-hidden bg-ink-850 md:mb-8"
               style={{ aspectRatio: `${item.width} / ${item.height}` }}
               aria-label={`Bekijk ${item.alt ?? item.title ?? "foto"}`}
             >
@@ -114,7 +114,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                 src={item.image_url}
                 alt={item.alt ?? item.title ?? "Portfolio CAP Media Studio"}
                 fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 640px) 50vw, 100vw"
                 className="object-cover transition duration-[1.4s] ease-[var(--ease-film)] group-hover:scale-[1.03]"
               />
               <Viewfinder />

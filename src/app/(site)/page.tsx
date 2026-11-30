@@ -1,14 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Exposure, FilmEdge } from "@/components/site/film";
 import { FilmRoll } from "@/components/site/film-roll";
-import { GreaseMark } from "@/components/site/grease-mark";
 import { HeroImage } from "@/components/site/hero-image";
-import { LiveClock } from "@/components/site/live-clock";
 import { Reveal } from "@/components/site/reveal";
 import { Accent } from "@/components/site/section";
 import { Steps } from "@/components/site/steps";
-import { WorkIndex } from "@/components/site/work-index";
+import { portfolioCategoryLabel } from "@/lib/categories";
 import { getHero, getPortfolio, getTexts } from "@/lib/content";
 import type { PortfolioCategory, PortfolioItem } from "@/lib/types";
 import { site } from "@/lib/site";
@@ -61,7 +58,6 @@ export default async function HomePage() {
   // Digitaal werk eerst: apps, websites en games krijgen voorrang in de selectie.
   const isDigital = (p: PortfolioItem) => p.category === "apps" || p.category === "games";
   const digitalFirst = [...stills.filter(isDigital), ...stills.filter((p) => !isDigital(p))];
-  const frames = [...stills.filter(isDigital).slice(0, 2), ...stills.filter((p) => !isDigital(p))].slice(0, 6);
   const work = digitalFirst.slice(0, 6).map((p) => ({ ...p, year: p.created_at ? String(new Date(p.created_at).getFullYear()) : "" }));
 
   const roll = stills
@@ -93,22 +89,12 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero: het scherm als één frame op de film */}
-      <section className="relative flex h-[100svh] min-h-[620px] flex-col overflow-hidden">
+      <section className="relative flex min-h-[min(760px,100svh)] flex-col overflow-hidden">
         <HeroImage src={hero.src} alt={hero.alt} />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-ink-950/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-ink-950/30" />
 
-        <div className="container-x relative mt-22 md:mt-24">
-          <FilmEdge start={12} />
-          <div className="mt-6 flex items-start justify-between">
-            <Exposure />
-            <p className="font-mono text-[10px] tracking-[0.08em] text-bone/60 uppercase">
-              NL <LiveClock />
-            </p>
-          </div>
-        </div>
-
-        <div className="container-x relative mt-auto pb-10 md:pb-14">
-          <p className="mb-5 font-mono text-[10px] tracking-[0.08em] text-ember-soft uppercase">Frame 12A — {site.name}</p>
+        <div className="container-x relative mt-auto pt-36 pb-12 md:pb-20">
+          <p className="mb-5 font-mono text-[10px] tracking-[0.08em] text-ember-soft uppercase">Onafhankelijke creatieve studio — {site.name}</p>
           <h1 className="max-w-[13ch] text-[3.2rem] leading-[0.9] sm:text-7xl md:text-8xl lg:text-[9rem]">
             <Accent text={t["home.hero_title"]} />
           </h1>
@@ -124,26 +110,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Contactvel: een strook frames, de favoriet omcirkeld */}
-      {frames.length > 0 && (
-        <section className="container-x mt-4">
-          <div className="grid grid-cols-3 gap-1.5 md:grid-cols-6">
-            {frames.map((f, i) => (
-              <Link key={f.id} href="/portfolio" className={`group relative block ${i >= 3 ? "hidden md:block" : ""}`}>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-ink-850">
-                  <Image src={f.image_url} alt={f.alt ?? ""} fill sizes="(min-width: 768px) 16vw, 33vw" className="object-cover grayscale transition duration-700 group-hover:grayscale-0" />
-                </span>
-                <span className="mt-1.5 block font-mono text-[9px] tracking-[0.1em] text-mist-dim uppercase">
-                  {13 + Math.floor(i / 2)}
-                  {i % 2 ? "A" : ""} ▸
-                </span>
-                {i === 1 && <GreaseMark className="absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] text-ember" />}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Statement */}
       <section className="container-x pt-28 md:pt-44">
@@ -189,7 +155,19 @@ export default async function HomePage() {
               Alles bekijken <span className="arrow">→</span>
             </Link>
           </div>
-          <WorkIndex items={work} />
+          <div className="grid gap-x-6 gap-y-12 md:grid-cols-12">
+            {work.map((item, i) => (
+              <Link key={item.id} href="/portfolio" className={`group block ${i % 3 === 0 ? "md:col-span-7" : i % 3 === 1 ? "md:col-span-5 md:mt-16" : "md:col-span-12 md:w-2/3"}`}>
+                <div className="relative aspect-[4/3] overflow-hidden bg-ink-850">
+                  <Image src={item.image_url} alt={item.alt ?? item.title ?? ""} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-ink-600 pb-4">
+                  <div><p className="label text-ember-soft">{portfolioCategoryLabel[item.category]}</p><h3 className="mt-2 text-2xl">{item.title ?? item.alt ?? "Project"}</h3></div>
+                  <span className="text-xl text-ember-soft" aria-hidden>↗</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
 

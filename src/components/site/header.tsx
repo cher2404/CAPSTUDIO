@@ -27,6 +27,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
   }, [open]);
 
   return (
@@ -36,11 +37,11 @@ export function SiteHeader({ availability }: { availability?: string }) {
         scrolled || open ? "rule-b bg-ink-950/85 backdrop-blur-xl" : "bg-gradient-to-b from-ink-950/60 to-transparent",
       )}
     >
-      <div className="container-x grid h-18 grid-cols-[1fr_auto] items-center md:h-20 md:grid-cols-12">
-        <div className="flex items-center gap-8 md:col-span-5">
+      <div className="container-x grid h-18 grid-cols-[1fr_auto] items-center md:h-20 lg:grid-cols-12">
+        <div className="flex items-center gap-8 lg:col-span-4">
           <Logo />
           {availability && (
-            <span className="hidden items-center gap-2 text-xs text-mist lg:flex">
+            <span className="hidden items-center gap-2 text-xs text-mist xl:flex">
               <span className="relative flex size-1.5">
                 <span className="relative inline-flex size-1.5 rounded-full bg-moss" />
               </span>
@@ -48,7 +49,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
             </span>
           )}
         </div>
-        <nav className="hidden items-center gap-8 md:col-span-7 md:flex md:justify-end" aria-label="Hoofdmenu">
+        <nav className="hidden items-center gap-5 lg:col-span-8 lg:flex lg:justify-end" aria-label="Hoofdmenu">
           {nav.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
@@ -81,7 +82,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
           </Link>
         </nav>
         <button
-          className="relative z-50 -mr-2 flex h-11 items-center gap-3 px-2 md:hidden"
+          className="relative z-50 -mr-2 flex h-11 items-center gap-3 px-2 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Menu sluiten" : "Menu openen"}
@@ -96,7 +97,7 @@ export function SiteHeader({ availability }: { availability?: string }) {
 
       <div
         className={cn(
-          "fixed inset-0 top-18 z-40 flex flex-col bg-ink-950 px-5 pt-6 pb-8 transition-all duration-500 md:hidden",
+          "fixed inset-0 top-18 z-40 flex flex-col bg-ink-950 px-5 pt-6 pb-8 transition-all duration-500 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
