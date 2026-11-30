@@ -38,7 +38,7 @@ export function SiteHeader() {
     >
       <div className="container-x grid h-18 grid-cols-[1fr_auto] items-center md:h-20 lg:grid-cols-12">
         <div className="flex items-center gap-8 lg:col-span-3">
-          <Logo />
+          <Logo compact />
         </div>
         <nav className="hidden items-center gap-4 lg:col-span-9 lg:flex lg:justify-end" aria-label="Hoofdmenu">
           {nav.map((item) => {
