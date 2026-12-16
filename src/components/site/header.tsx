@@ -7,9 +7,9 @@ import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/diensten", label: "Diensten" },
-  { href: "/over-mij", label: "Over mij" },
+  { href: "/products", label: "Producten" },
+  { href: "/studio", label: "Studio" },
+  { href: "/lab", label: "Labs" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -74,10 +74,10 @@ export function SiteHeader({ availability }: { availability?: string }) {
             Inloggen
           </Link>
           <Link
-            href="/contact?type=boeken"
+            href="/contact"
             className="group/btn flex h-10 items-center gap-2.5 border border-bone/30 px-4 text-sm text-bone transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-ink-950"
           >
-            Start een project <span className="transition-transform duration-500 group-hover/btn:translate-x-1">→</span>
+            Contact <span className="transition-transform duration-500 group-hover/btn:translate-x-1">→</span>
           </Link>
         </nav>
         <button
@@ -114,11 +114,11 @@ export function SiteHeader({ availability }: { availability?: string }) {
           ))}
         </nav>
         <Link
-          href="/contact?type=boeken"
+          href="/contact"
           onClick={() => setOpen(false)}
           className="mt-auto flex h-14 items-center justify-between bg-bone px-5 font-medium text-ink-950"
         >
-          Start een project <span>→</span>
+          Contact <span>→</span>
         </Link>
       </div>
     </header>
