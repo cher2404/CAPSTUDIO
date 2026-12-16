@@ -26,14 +26,14 @@ export function SiteFooter({ availability }: { availability?: string }) {
 
           <nav className="grid grid-cols-2 gap-8 text-sm md:col-span-5 md:col-start-8 md:grid-cols-3" aria-label="Footer">
             <div className="space-y-2.5">
-              <Link href="/portfolio" className="block text-bone-dim hover:text-bone">
-                Portfolio
+              <Link href="/products" className="block text-bone-dim hover:text-bone">
+                Producten
               </Link>
-              <Link href="/diensten" className="block text-bone-dim hover:text-bone">
-                Diensten
+              <Link href="/studio" className="block text-bone-dim hover:text-bone">
+                Studio
               </Link>
-              <Link href="/over-mij" className="block text-bone-dim hover:text-bone">
-                Over mij
+              <Link href="/lab" className="block text-bone-dim hover:text-bone">
+                Labs
               </Link>
               <Link href="/contact" className="block text-bone-dim hover:text-bone">
                 Contact
