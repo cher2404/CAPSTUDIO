@@ -1,0 +1,6 @@
+export const ventures=[
+{slug:"software",name:"CAP Software",tag:"Digital products",symbol:"▦",description:"Intuïtieve bedrijfssoftware en digitale producten die complexe processen eenvoudiger maken.",href:"/products/software"},
+{slug:"intelligence",name:"CAP Intelligence",tag:"Applied AI",symbol:"◎",description:"Onderzoek naar praktische, verantwoordelijke toepassingen van kunstmatige intelligentie.",href:"/products/intelligence"},
+{slug:"games",name:"CAP Games",tag:"Interactive worlds",symbol:"◇",description:"Interactieve ervaringen en games waarin ontdekken, bouwen en spelen samenkomen.",href:"/products/games"},
+{slug:"labs",name:"CAP Labs",tag:"Research & experiments",symbol:"✳",description:"Een creatieve proeftuin voor interfaces, technologie en nieuwe productideeën.",href:"/lab"}] as const;
+export const stages=[{title:"Discover",text:"Problemen begrijpen en kansen ontdekken."},{title:"Validate",text:"Aannames toetsen voordat we investeren."},{title:"Prototype",text:"Ideeën tastbaar en testbaar maken."},{title:"Build",text:"Met aandacht voor techniek en ontwerp ontwikkelen."},{title:"Launch",text:"Producten gecontroleerd naar de markt brengen."},{title:"Scale",text:"Leren, verbeteren en duurzaam groeien."}] as const;

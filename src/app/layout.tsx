@@ -12,13 +12,13 @@ const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Foto, video, apps en games`,
+    default: `${site.name} | Creative Technology Company`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.owner }],
-  keywords: ["mediastudio", "website laten maken", "app laten maken", "webapp", "klantportaal", "minigame", "games", "fotograaf", "videomaker", "Nederland"],
+  keywords: ["productstudio", "software", "AI", "games", "creative technology", "Nederland"],
   openGraph: {
     type: "website",
     locale: site.locale,
