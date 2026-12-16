@@ -3,10 +3,10 @@
  */
 export const site = {
   name: "CAP Media Studio",
-  tagline: "web · apps · games · beeld",
+  tagline: "Creative Technology Company",
   owner: "Cheryl Aldessa Prins",
   description:
-    "CAP Media Studio is een allround mediastudio voor websites, apps, games, foto en video. Alles onder één dak, met een eigen, filmische stijl. Gevestigd in Nederland.",
+    "CAP Media Studio is een onafhankelijke productstudio voor software, kunstmatige intelligentie, games en digitale experimenten.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://capmediastudio.nl",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hallo@capmediastudio.nl",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM ?? "capmediastudio",
